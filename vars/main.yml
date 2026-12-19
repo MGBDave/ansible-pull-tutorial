@@ -1,0 +1,27 @@
+---
+# Values used by local.yml. Change them for your machines.
+
+# Installed and kept at the latest version on every run.
+# git and ansible are needed for ansible-pull itself.
+packages:
+  - git
+  - ansible
+  - curl
+  - vim
+  - htop
+
+# A name from /usr/share/zoneinfo.
+system_timezone: America/Toronto
+
+# Created if missing and added to admin_group.
+admin_user: ansible
+
+# Members of this group get sudo WITHOUT a password (see local.yml).
+# "sudo" exists on Debian/Ubuntu; use "wheel" on Fedora/RHEL.
+admin_group: sudo
+
+# A service that must be enabled and running ("cron" on Debian/Ubuntu, "crond" on Fedora/RHEL).
+managed_service: cron
+
+# The repository that ansible-pull checks out every 30 minutes.
+ansible_pull_repo: https://github.com/MGBDave/ansible-pull-tutorial.git
